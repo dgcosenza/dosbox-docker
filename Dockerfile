@@ -50,7 +50,6 @@ RUN set -eux; \
       /usr/share/novnc/; \
     rm -rf /tmp/novnc.tar.gz /tmp/novnc-src; \
     apt-get install -y --no-install-recommends dosbox; \
-    ln -sf /usr/games/dosbox /usr/local/bin/dosbox; \
     groupadd --gid 1000 abc; \
     useradd --uid 1000 --gid 1000 --create-home --home-dir /config \
       --shell /bin/bash --comment 'DOSBox desktop user' abc; \
