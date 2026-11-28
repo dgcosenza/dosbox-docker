@@ -7,5 +7,16 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 ## [0.74.3] — 2026-11-28
 
+### Automated Daily Build
+- Verified components: DOSBox `0.74.3`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (49 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR): `dgcosenza/dosbox@sha256:fbc43ac3575298e74320256358c4f139c3388030314438e7bcf0b481f7a7ea53` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
+## [0.74.3] — 2026-11-28
+
 ### Added
 - Initial hardened multi-arch (`linux/amd64`, `linux/arm64`) Debian 13 (`trixie-slim`) DOSBox `0.74.3` web desktop image with TigerVNC, Openbox, static noVNC `1.7.0`, NGINX HTTP/HTTPS proxy, live `HEALTHCHECK`, Cosign OIDC signing, SPDX/CycloneDX SBOMs, and SLSA Build L3 provenance.

@@ -47,8 +47,12 @@ A hardened multi-arch **DOSBox** browser-accessible Web Desktop container built 
 | DOSBox | `0.74.3` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Uncompressed size (per arch) | `amd64: 237.9 MB, arm64: 659.0 MB` |
+| Last verified build (UTC) | `2026-11-28` |
+| Published multi-arch digest | `dgcosenza/dosbox@sha256:fbc43ac3575298e74320256358c4f139c3388030314438e7bcf0b481f7a7ea53` |
+| GHCR mirror | `ghcr.io/dgcosenza/dosbox@sha256:fbc43ac3575298e74320256358c4f139c3388030314438e7bcf0b481f7a7ea53` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (49 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
