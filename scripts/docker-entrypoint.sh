@@ -134,7 +134,7 @@ WM_PID=$!
       printf '[sdl]\nusescancodes=false\n[autoexec]\nmount c /dos\nc:\n' > /config/dosbox.conf
       chown abc:abc /config/dosbox.conf 2>/dev/null || true
     fi
-    run_as_abc /usr/games/dosbox -conf /config/dosbox.conf || true
+    run_as_abc /usr/bin/dosbox -conf /config/dosbox.conf || true
     sleep 2
   done
 ) &

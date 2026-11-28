@@ -11,7 +11,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-DB_VER="$(docker run --rm "$IMAGE" /usr/games/dosbox --version 2>&1)"
+DB_VER="$(docker run --rm "$IMAGE" /usr/bin/dosbox --version 2>&1)"
 echo "DOSBox: ${DB_VER}"
 printf "%s" "$DB_VER" | grep -q "DOSBox version"
 
