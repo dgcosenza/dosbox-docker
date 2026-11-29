@@ -44,18 +44,18 @@ A hardened multi-arch **DOSBox** browser-accessible Web Desktop container built 
 <!-- versions:start -->
 | Component | Resolved Version |
 | --- | --- |
-| DOSBox | `0.74` |
+| DOSBox | `0.74-3` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 237.9 MB, arm64: 659.0 MB` |
 | Last verified build (UTC) | `2026-11-29` |
-| Published multi-arch digest | `dgcosenza/dosbox@sha256:b5e43aa0a2a60372bb870ec95181d96f5be49971b09765adb893e781ad6433e1` |
-| GHCR mirror | `ghcr.io/dgcosenza/dosbox@sha256:b5e43aa0a2a60372bb870ec95181d96f5be49971b09765adb893e781ad6433e1` |
+| Published multi-arch digest | `dgcosenza/dosbox@sha256:c717c6730657e9056e90c2ea247546d5fd23dc800281817b4f17d1a26cf01e83` |
+| GHCR mirror | `ghcr.io/dgcosenza/dosbox@sha256:c717c6730657e9056e90c2ea247546d5fd23dc800281817b4f17d1a26cf01e83` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (49 upstream-unfixed) |
 
 **Recent upstream changes:**
-- Upstream dosbox updated from 0.74.3 to 0.74.
+- Upstream dosbox updated from 0.74 to 0.74-3.
 <!-- versions:end -->
 
 ## Supported Tags
