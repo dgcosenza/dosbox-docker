@@ -33,7 +33,7 @@ A hardened multi-arch **DOSBox** browser-accessible Web Desktop container built 
 
 - **Docker Hub:** [`dgcosenza/dosbox`](https://hub.docker.com/r/dgcosenza/dosbox)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/dosbox`](https://github.com/dgcosenza/dosbox-docker/pkgs/container/dosbox) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/dosbox`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/dosbox`](https://gitlab.com/dgcosenza/containers/container_registry/13089868) (identical signed digest)
 - **Source Repository:** [`dgcosenza/dosbox-docker`](https://github.com/dgcosenza/dosbox-docker)
 
 ## Overview
@@ -58,6 +58,8 @@ A hardened multi-arch **DOSBox** browser-accessible Web Desktop container built 
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/dosbox`), **GHCR** (`ghcr.io/dgcosenza/dosbox`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/dosbox`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -158,6 +160,8 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/dosbox-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/dosbox:latest
+
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/dosbox:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/dosbox:latest)
 
 gh attestation verify oci://ghcr.io/dgcosenza/dosbox:latest --owner dgcosenza
 ```
