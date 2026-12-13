@@ -13,7 +13,7 @@ trap cleanup EXIT
 
 DB_VER="$(docker run --rm "$IMAGE" /usr/bin/dosbox --version 2>&1)"
 echo "DOSBox: ${DB_VER}"
-printf "%s" "$DB_VER" | grep -q "DOSBox version"
+grep -q "DOSBox version" <<< "$DB_VER"
 
 docker volume create "$VOL" >/dev/null
 
@@ -46,6 +46,13 @@ if [ "$HEALTHY" -ne 1 ]; then
   exit 1
 fi
 
+# Verify end-to-end healthcheck script directly
+docker exec "$NAME" /usr/local/bin/healthcheck.sh
+
+# Verify self-signed TLS certificate uses ECDSA P-384
+CERT_TEXT="$(docker exec "$NAME" openssl x509 -in /config/ssl/cert.pem -noout -text)"
+grep -q "secp384r1" <<< "$CERT_TEXT"
+
 CODE="$(docker exec "$NAME" curl -sk -o /dev/null -w '%{http_code}' --max-time 5 https://127.0.0.1:3001/)"
 test "$CODE" = "401"
 
@@ -54,11 +61,14 @@ test "$AUTH_CODE" = "200"
 
 PID1_COMM="$(docker exec "$NAME" cat /proc/1/comm)"
 test "$PID1_COMM" = "tini"
-docker exec "$NAME" ps -eo user,comm | grep -qE '^abc[[:space:]]+Xtigervnc$'
-docker exec "$NAME" ps -eo user,comm | grep -qE '^abc[[:space:]]+openbox$'
-docker exec "$NAME" ps -eo user,comm | grep -qE '^abc[[:space:]]+nginx$'
 
-if docker exec "$NAME" sh -c "curl -sk -o /dev/null -w '%{http_code}' --max-time 3 https://127.0.0.1:59999/ | grep -qE '^(200|301|302|401)$'"; then
+PS_OUT="$(docker exec "$NAME" ps -eo user,comm)"
+grep -qE '^abc[[:space:]]+Xtigervnc$' <<< "$PS_OUT"
+grep -qE '^abc[[:space:]]+openbox$' <<< "$PS_OUT"
+grep -qE '^abc[[:space:]]+nginx$' <<< "$PS_OUT"
+
+CLOSED_CODE="$(docker exec "$NAME" curl -sk -o /dev/null -w '%{http_code}' --max-time 3 https://127.0.0.1:59999/ || true)"
+if grep -qE '^(200|301|302|401)$' <<< "$CLOSED_CODE"; then
   echo "ERROR: healthcheck unexpectedly passed on closed port 59999" >&2
   exit 1
 fi
