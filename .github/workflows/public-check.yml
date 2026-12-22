@@ -14,4 +14,4 @@ jobs:
     name: Public content check
     permissions:
       contents: read
-    uses: dgcosenza/dgcosenza.github.io/.github/workflows/reusable-public-check.yml@d668e429980a99489de47b3caf2a7e79217e6d92 # 2026-12-22
+    uses: dgcosenza/dgcosenza.github.io/.github/workflows/reusable-public-check.yml@d668e429980a99489de47b3caf2a7e79217e6d92 # v1.0.0
