@@ -198,4 +198,4 @@ Packaging, scripts, workflows, and documentation (`packaging: MIT`, `upstream: G
 
 ## Credits
 
-Maintained by **Daniel G. Cosenza from FNX Labs**. Upstream project: [dosbox-staging/dosbox-staging](https://www.dosbox.com/).
+Maintained by **Daniel G. Cosenza from FNX Labs**. Upstream project: [DOSBox](https://www.dosbox.com/).

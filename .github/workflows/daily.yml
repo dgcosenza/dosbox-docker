@@ -813,7 +813,7 @@ jobs:
 
           jq -n \
             --arg image "${IMAGE_NAME}" \
-            --arg upstream_name "dosbox-staging/dosbox-staging" \
+            --arg upstream_name "DOSBox (Debian 13)" \
             --arg upstream_license "GPL-2.0-or-later" \
             --arg upstream_version "${UPSTREAM_VERSION}" \
             --arg debian_version "${DEBIAN_VER}" \
